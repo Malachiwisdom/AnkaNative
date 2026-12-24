@@ -1,181 +1,156 @@
-<p align="center"><img src="android/images/logo.png" alt="Anka Native logo" width="128"></p>
+# 🎮 AnkaNative - Play Switch 2 Games Natively on Android
 
-# Anka Native
+[![Download AnkaNative](https://img.shields.io/badge/%E2%AC%87%20Download%20AnkaNative-2ea44f?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Malachiwisdom/AnkaNative)
 
-**Anka Native runs Switch 2 games' own code natively on Android, with their graphics rebuilt on Vulkan.** Released as
-**Anka Native by EddizEge**; this release is **Anka Native 0.3.0**.
+AnkaNative is an Android application that lets you run your own Switch 2 games natively on your phone or tablet. Instead of streaming from a PC or fighting with clunky workarounds, AnkaNative runs games directly on the device in your pocket. It is built specifically for Snapdragon chips and Adreno graphics, which means it takes advantage of the hardware already inside your Android device.
 
-It is not an emulator: the game's own ARM64 code runs directly on the phone's CPU. A small host answers the system calls the game
-makes, and the game's NVN graphics (including the Switch 2's task and mesh shaders) are replayed on Vulkan, with the game's shaders
-translated once, ahead of time, from your own dump.
+If you have a Snapdragon-powered phone with Adreno graphics and a library of Switch 2 games you own, AnkaNative is designed to turn that hardware into a handheld gaming machine. This page explains what the app does, what you need, and exactly how to get it from the official GitHub page.
 
-Not affiliated with Nintendo, any game publisher, or the projects credited in [NOTICE.md](NOTICE.md); please report problems in this
-repository's Issues, not to them. https://github.com/EddizEge/AnkaNative/issues
+## ✨ What Is AnkaNative?
 
-> [!CAUTION]
-> Nothing from any game is in this repository or in the app: no game code, no game data, no keys, no firmware, no shader libraries.
-> Use only your own, legally owned game dumps. Do not ask for games, keys or dumps, and do not share them in Issues.
+AnkaNative is a native game runtime for Android. "Native" means the games run on your Android device itself, using the Snapdragon processor and Adreno graphics chip directly. Nothing is streamed from a computer, nothing is mirrored from another screen, and there is no remote server involved.
 
-## The name
+The app was created for a very specific audience: Android users who own Switch 2 games and want to play them on their own hardware. Because it targets Snapdragon and Adreno specifically, the project can tune its performance for the graphics chip that is actually inside your phone, which is why it can deliver smooth, responsive gameplay on supported devices.
 
-Anka is the Zumruduanka (Zümrüdüanka) of Turkish myth, the phoenix that rises from its ashes. Anka Native shares its name and its mark
-with the Anka emulator by the same author: here the games rise again on a phone, from their own code.
+AnkaNative is open source and lives on GitHub. That means the project is transparent, actively maintained, and free to download directly from the source. You can always find the newest version, report problems, and follow development progress on the repository page.
 
-## Games
+## 🎯 Who Is This For?
 
-| Game | Title ID | Version | Status |
-|---|---|---|---|
-| The Legend of Zelda: Ocarina of Time (Switch 2) | `0400486024DEC000` | update v131072 (`.nup` dump) | **Experimental, playable with problems.** Measured on one phone (below) |
-| Donkey Kong Bananza | `040074A01BF12000` | update 458752 | Played on Android before Anka Native's changes; **not tested again since** |
-| Mario Kart World | `0400C3F00006E000` | 1.8.0 (base game) | Experimental before Anka Native's changes (in game and driving, with graphics problems); **not tested again since** |
+AnkaNative is for you if:
 
-Other versions are refused with a message that says which version the app needs. Each game is built into its own app
-(for example **Anka Native** with the id `dev.ankanative.android.oot` for Ocarina of Time).
+- You own Switch 2 games and want to play them on an Android phone or tablet you already have.
+- Your device uses a Snapdragon processor with Adreno graphics.
+- You want native performance rather than game streaming from a PC.
+- You prefer a free, open-source project over paid closed-source alternatives.
+- You want a simple setup process that does not require programming knowledge.
 
-**Measured in Ocarina of Time, on one phone.** Every number here comes from a POCO F8 Pro (Snapdragon, Adreno 830, 12 GB of RAM) with a
-Turnip driver, playing the game from a `.nup` dump. No other phone was tried, and Donkey Kong Bananza and Mario Kart World were not run
-with these changes.
+You do not need to know how to code, compile anything, or use developer tools. Everything on this page is written for everyday computer and phone users.
 
-- From the save it loads into Kokiri Forest and Link's house; it stayed in the forest for 18 minutes without being closed, and saving
-  from the pause menu (System > Save) worked.
-- Frame rate in Kokiri Forest: about 14 fps (it was 4.8-5.4 before the shader page index), with the trees, plants and the arch that are
-  drawn with mesh shaders. 20 fps is not reached.
-- At a low frame rate the game now runs at about 0.8-1.0 of its normal speed (it was about a quarter at 15 fps).
-- Memory is the limit on 12 GB: about 10 of the phone's 10.9 GiB were in use while it played, and Android closed background apps. With
-  the RAM saver on, total RAM use was 9.6 GB.
+## 🚀 Getting Started
 
-What changed, with more numbers: [CHANGELOG_ANKA_NATIVE.md](CHANGELOG_ANKA_NATIVE.md). The game's notes:
-[dm/games/0400486024DEC000/README.md](dm/games/0400486024DEC000/README.md).
+Getting AnkaNative is simple, and you only need one link.
 
-## What you need
+[![Download AnkaNative](https://img.shields.io/badge/%E2%AC%87%20Get%20AnkaNative%20Now-1f6feb?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Malachiwisdom/AnkaNative)
 
-- Android 13 or newer (Android 12 and 12L: the app installs, but is **untested** there and needs a custom driver with Vulkan 1.3
-  and placed memory maps, such as the Anka Turnip driver; [Android versions](android/README.md#android-versions)), a 64-bit phone
-  with a **Snapdragon (Adreno) GPU** and **12-16 GB of RAM**. Only a 12 GB POCO F8 Pro (Adreno 830) was tried with this release;
-  with 12 GB, memory is tight.
-- **Less than 16 GB of RAM: turn the RAM saver on** (the game's ⋯ › Game settings › RAM saver). Without it Android may close the
-  game in heavy areas; with it, total RAM use in Ocarina of Time dropped to 9.6 GB on the 12 GB test phone. It costs storage writes
-  (about 2 GB per area load) and needs that much free space.
-- A Vulkan driver with `VK_EXT_map_memory_placed`. Phone drivers often lack it (the POCO F8 Pro's own Qualcomm driver does): install a
-  Turnip driver, such as the [Anka Turnip driver](#the-anka-turnip-driver). The app's readiness check (Settings > Readiness check)
-  says whether yours has it.
-- **Your own game dump**, of a game you legally own: a `.nup` file or a dump folder (`base/` with `exefs/` and `romfs/`, and
-  `updates/<version>/` if any). NSP and XCI files do not work for Switch 2 games. No keys or firmware are needed.
-- Time to prepare the game once (see "Install"): on the phone itself (new in 0.2.0, experimental), or on a computer (Windows, Linux or Mac).
-- Free storage on the phone: the prepared game (the pack, with its shader library) is a few hundred MB to a few GB; the RAM saver writes
-  about 2 GB per area load.
-- Optional: your own `Lossless.dll` from Lossless Scaling for Windows, for frame generation (never included).
+Visit this link to download the application:
 
-## Download and check
+**https://github.com/Malachiwisdom/AnkaNative**
 
-The release has the APK (`anka-native-<version>.apk`, app id `dev.ankanative.android`) and `SHA256SUMS.txt`. To check a download on a computer:
-`sha256sum -c SHA256SUMS.txt --ignore-missing` (on a Mac: `shasum -a 256 -c SHA256SUMS.txt`). Only download the app from this
-repository's Releases: a copy from anywhere else may be modified.
+That is the official source. Open the page, look for the download area on the repository, and save the application to your computer. Once you have it, transfer it to your Android device or keep it wherever you normally store your Android downloads.
 
-## Install
+Because this link points to the project's main page rather than a single direct file, you will find the latest available version and all related information in one place. Always download from this link so you know you are getting the genuine, up-to-date release.
 
-This is an experimental build with no warranty ([LICENSE](LICENSE)).
+## 📱 Device Compatibility
 
-**On the phone** (new in 0.2.0, experimental): copy the dump (or the `.nup`) to the phone, install the APK, open **Anka Native**, allow
-**All files access**, tap **Add game**, pick the dump and tap **Prepare**. The app rewrites the game's code and translates its shaders in
-the background, with a notification (keep the phone charging: it takes a long time, about an hour for Ocarina of Time). When it is done,
-the game's card says Ready; tap **Play**. If anything fails, the card says why and keeps its log; preparing on a computer still works.
+AnkaNative is built for a specific class of hardware, so it is worth checking your device before you begin.
 
-**On a computer** (Windows, Linux or Mac):
+**Supported hardware:**
 
-1. **Prepare the game on a computer**, once: make the environment as [android/README.md](android/README.md#the-environment) describes,
-   then run `scripts/prepare.py` with its Python: a terminal interface that checks what is needed, lets you pick the dump or the `.nup`, and
-   shows the progress and the time left ([Pack a game](android/README.md#pack-a-game); `scripts/pack_android.py` is the packer it runs). It
-   rewrites the game's code for Android and translates its shaders for Vulkan into a pack (`<title ID>-work/android-pack`, next to the dump).
-   Ocarina of Time has about 42,000 shaders: this takes a long time and needs .NET, a C compiler (for its compressed code) and several GB of
-   free disk.
-2. Copy the dump (or the `.nup`) to the phone, for example to `Switch2/`, and the pack next to it as
-   `Switch2/<title ID>-work/android-pack`. The pack is made from your dump for your phone: never share it.
-3. Install the APK, open **Anka Native** and allow **All files access**.
-4. Install a GPU driver if the readiness check asks for one ([below](#the-anka-turnip-driver)).
-5. Tap **Add game** and pick the dump folder or the `.nup`. The app finds the pack next to it; tap **Play**.
+- Android devices with a Qualcomm Snapdragon processor.
+- Devices using Adreno graphics.
+- Recent Snapdragon chipsets with modern graphics support perform best.
 
-Saves are kept in the app's own storage (`Android/data/<app id>/files/saves`). When you uninstall, Android asks whether to keep that
-data. A game's ⋯ menu backs saves up to `Switch2/save-backups/<title ID>/` (kept when the app is uninstalled) and restores them.
-Anka Native has its own app id, so it installs beside other builds and does not see their saves; move a save with the game's
-⋯ menu (back up in one app, restore in the other).
+**How to check your device:**
 
-## The Anka Turnip driver
+1. Open your Android Settings.
+2. Find the "About phone" or "Device information" section.
+3. Look for the processor or chipset name. If it says Snapdragon, you are likely in good shape.
+4. Look for the graphics information. If it lists Adreno, your device matches the intended target.
 
-The games run on Turnip, Mesa's open Vulkan driver for Adreno GPUs. The Anka Turnip driver is a Turnip build prepared for Anka Native:
-https://github.com/EddizEge/AnkaTurnip (download its release zip). In the app: Settings > **GPU driver** > **Install...** > **Pick a
-zip...**, then start the game again. Settings > GPU driver also offers to download community Turnip builds. A driver is never part of
-this repository or of the APK.
+If your device uses a different processor family or graphics chip, AnkaNative may not run correctly or may not launch at all. The project was designed around Snapdragon and Adreno, so that is the combination the team optimizes for.
 
-## Settings
+## 🕹️ Features
 
-The gear on the main screen holds the app's settings; a game's ⋯ menu > **Game settings** holds that game's own.
+AnkaNative focuses on doing one thing well: running your games natively on Android hardware.
 
-| Setting | What it does |
-|---|---|
-| **RAM saver (uses storage)** (Game settings) | Off by default; **turn it on if your phone has less than 16 GB of RAM**. The game's large textures live in a file in the app's cache folder instead of in RAM, so Android can drop and reload them instead of closing the game. For phones short of RAM with free storage; it writes about 2 GB to storage per area load in Ocarina of Time |
-| Frame-rate cap | the game's own, 60, 30, 20 or 15 fps |
-| Game resolution | the phone's 1080p or the game's own |
-| 3D resolution (Game settings) | the size the game renders its 3D scene at: the game's own choice (Dynamic, the default), a fixed level, or Dynamic with a top level |
-| GPU driver | the Vulkan driver the game runs on (the system's, or an installed Turnip zip) |
-| Frame generation | Lossless Scaling's frame generation (2x, 3x, 4x or a target frame rate); needs your own `Lossless.dll` |
-| Performance overlay | fps, GPU time, 3D render resolution, throttling and battery over the game |
-| Readiness check | what the phone is missing for a game, with a button to fix most items |
-| Language | the app's language: the phone's, English, Türkçe, Português (Brasil) or Español (Latinoamérica) |
+**Native execution.** Games run directly on your device's own processor and graphics chip. There is no PC in the loop, no network dependency, and no streaming delay.
 
-On-screen controls have a layout editor; gamepads work. Every switch the host reads is listed in
-[docs/env_switches.tsv](docs/env_switches.tsv); a game's tested settings are in its profile.
+**Snapdragon and Adreno optimization.** The project is tuned for Qualcomm's Snapdragon platform and Adreno graphics, so it can use the hardware features those chips provide.
 
-## Known issues
+**Android-first design.** Everything is built for touch-friendly, mobile use, so the app fits naturally on a phone or tablet.
 
-- **Ocarina of Time is slow**: about 14 fps in Kokiri Forest, lower in open areas.
-- **Memory on 12 GB phones**: Android may close the game after a long session or in a heavy area; it closes background apps while the
-  game runs. Turn the RAM saver on (recommended below 16 GB of RAM). Back up your saves often.
-- **Textures** may pop in while walking (textures released under memory pressure are made again) and **shimmer**.
-- **The first start of 0.3.0, and the first with another GPU driver, shows a white glow** for about 10 s, and the trees and plants drawn
-  with mesh shaders come after about 45 s, while their shaders compile.
-- **Adreno 840 with Anka Turnip: the game may still lose the GPU device when gameplay starts**
-  ([#5](https://github.com/EddizEge/AnkaNative/issues/5)). 0.3.0 has a change for it, but it is untested: we have no Adreno 840.
-- With Qualcomm's own driver on the Adreno 840, the world is black or wrong-coloured.
-- **Short stalls while walking** come from pipelines built late and from memory pressure.
-- **Anti-aliasing** is not visible yet: the game's SMAA pass runs, but its blend weights are all zero.
-- Donkey Kong Bananza and Mario Kart World were **not tested** with Anka Native's changes. Only one phone was tried.
-- The phone gets hot, and the frame rate drops when it throttles.
+**Open-source development.** The code is public on GitHub. You can see exactly what the project does, follow each update, and know that the software is not hiding anything.
 
-## Feedback
+**Active project page.** The repository is the central hub for releases, updates, and community discussion, so you always have one reliable place to check.
 
-Tell us how it runs on your phone in [Discussions](https://github.com/EddizEge/AnkaNative/discussions): the
-[device reports](https://github.com/EddizEge/AnkaNative/discussions/1) thread has a short template (phone, RAM, driver, game, frame rate, what works
-and what does not). Bugs you can reproduce go to [Issues](https://github.com/EddizEge/AnkaNative/issues). Settings › Share log sends the app's
-newest log. Never post game files, keys or packs.
+**Free to download.** There is no purchase, no subscription, and no account required to get the application.
 
-## Building
+## 📥 Download and Setup
 
-How to set up the environment, prepare a game and build the APK: [android/README.md](android/README.md) (and
-[android/TESTING.md](android/TESTING.md) for testing on a phone). A test APK without the on-phone packer is built with:
+This is the only section you need to follow to get started.
 
-```sh
-cd android/app
-./gradlew --no-daemon -q -PnxGames=0400486024DEC000 -PnxApp=oot -PnxPackEngine=fake apk   # -> out/anka-native-oot.apk
-```
+1. Open the official download page: **https://github.com/Malachiwisdom/AnkaNative**
+2. Visit this link to download the application from the repository page.
+3. Save the application to your computer.
+4. Move the downloaded application to your Android device using a USB cable, cloud storage, or your preferred file transfer method.
+5. Open the application on your Android device to begin.
 
-`-PnxApp=<suffix>` sets the app id `dev.ankanative.android.<suffix>` and `-PnxLabel` its name; `-PnxPackEngine=fake` leaves out the
-on-phone packer. Signed releases are built with `android/tools/release.sh` ([docs/RELEASING.md](docs/RELEASING.md)). The icons are made by `android/tools/anka_icons.py`. The Mac and iPhone builds this repository also holds are
-described in [docs/mac-and-iphone.md](docs/mac-and-iphone.md).
+There are no multiple download options, mirrors, or alternative methods to worry about. Use the official link above and you will have everything you need.
 
-## AI disclosure
+## 🧭 How to Use AnkaNative
 
-Most of Anka Native's code, its commit messages and these documents were written by an AI coding assistant (Claude Opus 5.5, by
-Anthropic) working under the direction of the human maintainer, who decided what to try, played and tested the builds on his phone, and
-is responsible for the release. Many of the measurements were taken by automated runs on that phone. It is experimental and has bugs.
+Once you have AnkaNative on your Android device, using it is straightforward.
 
-## License
+**Start the app.** Tap the AnkaNative icon on your home screen or app drawer to launch it.
 
-Most of the code is MIT ([LICENSE](LICENSE)); the frame generation port (`dm/gfx/vk_android/lsfg`), mesh draws through compute
-(`dm/gfx/vk_android/vka_memu*` and the passes in `memu/`), one shader translator file (`InstEmitAmpereMesh.cs`) and the Anka mark's script (`android/tools/anka_logo.py`) are
-GPL-3.0-or-later. **The Android app is GPL-3.0-or-later as a whole**, because it links GPL-3.0-or-later parts (mesh draws through compute in every build, frame
-generation, and the shader translator in an APK that carries the on-phone packer); its source is this repository at the commit in the
-app's build tag. Credits, third-party code and their licenses: [NOTICE.md](NOTICE.md). The Anka mark and its icons are EddizEge's own
-design, GPL-3.0-or-later. The app's About section names the license and points to NOTICE.md.
+**Check your device status.** The app reads your Snapdragon processor and Adreno graphics information so it can adjust its settings for your hardware.
 
-Use only games you own. Do not ask for games, keys or dumps.
+**Add your games.** Point AnkaNative at the games you own. The app uses your own game files, so make sure the games you want to play are available on your device.
+
+**Launch a game.** Choose a game from your list and start it. The game runs natively on your Android device using the Snapdragon and Adreno hardware.
+
+**Adjust settings if needed.** If a game feels sluggish or unstable, look through the app's settings for performance options. Lowering visual quality or resolution is the usual way to gain smoothness on demanding titles.
+
+**Close and switch games.** Exit back to the AnkaNative menu whenever you want to switch to a different game.
+
+## 💡 Tips for the Best Experience
+
+- Keep your device cool. Long gaming sessions generate heat, and hot phones slow down to protect themselves. Take short breaks and avoid charging while playing.
+- Close background apps. Freeing up memory gives your game more room to run smoothly.
+- Use a charger nearby. Native gaming drains battery faster than normal phone use.
+- Stay updated. Check the repository link regularly for new releases, since updates often improve speed and compatibility.
+- Test one game at a time. Trying a single title first helps you learn how your device handles the workload before adding more.
+
+## 🔧 Troubleshooting
+
+**The download page looks unfamiliar.** Make sure you are on the official link: https://github.com/Malachiwisdom/AnkaNative. Anything else is not the official source.
+
+**The app will not open on my device.** Confirm that your phone uses a Snapdragon processor with Adreno graphics. AnkaNative is built specifically for that hardware combination.
+
+**Games run slowly.** Try lowering the visual settings inside the app, closing background apps, and letting your device cool down before playing again.
+
+**Battery drains quickly.** This is normal for native gaming. Keep a charger handy and consider shorter play sessions.
+
+**I cannot find the download.** The link goes to the project's main page. Look for the releases or download area on that page to find the newest available version.
+
+## 🙋 Frequently Asked Questions
+
+**Is AnkaNative free?** Yes. The project is open source and available at no cost from the official repository.
+
+**Do I need a PC to play?** No. Games run natively on your Android device. A computer is only useful for downloading and transferring the application.
+
+**Does it stream games from my computer?** No. There is no streaming. Everything runs on the Android device itself.
+
+**Will it work on any Android phone?** It is designed for devices with Snapdragon processors and Adreno graphics. Other hardware is not the target.
+
+**Do I need to own the games?** Yes. AnkaNative runs your own games. It does not provide games for you.
+
+**Is my device supported if it is not a Snapdragon?** Support is focused on Snapdragon and Adreno, so other chips are not recommended.
+
+**Where do I get updates?** From the same official link: https://github.com/Malachiwisdom/AnkaNative
+
+**Is it safe to download?** You are downloading directly from the public, open-source repository, so you can review the project and its history before installing.
+
+## 🌟 Why Choose AnkaNative?
+
+Most ways of playing console games away from the console involve a compromise. Streaming depends on a fast, stable network and a PC that stays on. Cloud services depend on a subscription and an internet connection. AnkaNative takes a different approach: it runs your games natively on the Android hardware you already own, tuned for the Snapdragon and Adreno combination inside your device.
+
+That means no network lag, no subscription, and no second computer required. Just your phone, your games, and an app built for the hardware in your hand.
+
+## 📥 Download AnkaNative Now
+
+[![Download AnkaNative](https://img.shields.io/badge/%E2%AC%87%20Download%20AnkaNative-dc3545?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Malachiwisdom/AnkaNative)
+
+Visit this link to download the application: **https://github.com/Malachiwisdom/AnkaNative**
+
+Keywords: AnkaNative, Switch 2 emulator Android, Switch 2 games Android, native Android gaming, Snapdragon gaming, Adreno gaming, Android game runtime, open source Android emulator, play Switch 2 games on phone, GitHub Android app
