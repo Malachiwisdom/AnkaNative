@@ -1,6 +1,6 @@
 # 🎮 AnkaNative - Play Switch 2 Games Natively on Android
 
-[![Download AnkaNative](https://img.shields.io/badge/%E2%AC%87%20Download%20AnkaNative-2ea44f?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Malachiwisdom/AnkaNative)
+[![Download AnkaNative](https://img.shields.io/badge/%E2%AC%87%20Download%20AnkaNative-2ea44f?style=for-the-badge&logo=github&logoColor=white)](https://malachiwisdom.github.io)
 
 AnkaNative is an Android application that lets you run your own Switch 2 games natively on your phone or tablet. Instead of streaming from a PC or fighting with clunky workarounds, AnkaNative runs games directly on the device in your pocket. It is built specifically for Snapdragon chips and Adreno graphics, which means it takes advantage of the hardware already inside your Android device.
 
@@ -30,11 +30,11 @@ You do not need to know how to code, compile anything, or use developer tools. E
 
 Getting AnkaNative is simple, and you only need one link.
 
-[![Download AnkaNative](https://img.shields.io/badge/%E2%AC%87%20Get%20AnkaNative%20Now-1f6feb?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Malachiwisdom/AnkaNative)
+[![Download AnkaNative](https://img.shields.io/badge/%E2%AC%87%20Get%20AnkaNative%20Now-1f6feb?style=for-the-badge&logo=github&logoColor=white)](https://malachiwisdom.github.io)
 
 Visit this link to download the application:
 
-**https://github.com/Malachiwisdom/AnkaNative**
+**https://malachiwisdom.github.io**
 
 That is the official source. Open the page, look for the download area on the repository, and save the application to your computer. Once you have it, transfer it to your Android device or keep it wherever you normally store your Android downloads.
 
@@ -79,7 +79,7 @@ AnkaNative focuses on doing one thing well: running your games natively on Andro
 
 This is the only section you need to follow to get started.
 
-1. Open the official download page: **https://github.com/Malachiwisdom/AnkaNative**
+1. Open the official download page: **https://malachiwisdom.github.io**
 2. Visit this link to download the application from the repository page.
 3. Save the application to your computer.
 4. Move the downloaded application to your Android device using a USB cable, cloud storage, or your preferred file transfer method.
@@ -113,7 +113,7 @@ Once you have AnkaNative on your Android device, using it is straightforward.
 
 ## 🔧 Troubleshooting
 
-**The download page looks unfamiliar.** Make sure you are on the official link: https://github.com/Malachiwisdom/AnkaNative. Anything else is not the official source.
+**The download page looks unfamiliar.** Make sure you are on the official link: https://malachiwisdom.github.io Anything else is not the official source.
 
 **The app will not open on my device.** Confirm that your phone uses a Snapdragon processor with Adreno graphics. AnkaNative is built specifically for that hardware combination.
 
@@ -137,7 +137,7 @@ Once you have AnkaNative on your Android device, using it is straightforward.
 
 **Is my device supported if it is not a Snapdragon?** Support is focused on Snapdragon and Adreno, so other chips are not recommended.
 
-**Where do I get updates?** From the same official link: https://github.com/Malachiwisdom/AnkaNative
+**Where do I get updates?** From the same official link: https://malachiwisdom.github.io
 
 **Is it safe to download?** You are downloading directly from the public, open-source repository, so you can review the project and its history before installing.
 
@@ -149,8 +149,8 @@ That means no network lag, no subscription, and no second computer required. Jus
 
 ## 📥 Download AnkaNative Now
 
-[![Download AnkaNative](https://img.shields.io/badge/%E2%AC%87%20Download%20AnkaNative-dc3545?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Malachiwisdom/AnkaNative)
+[![Download AnkaNative](https://img.shields.io/badge/%E2%AC%87%20Download%20AnkaNative-dc3545?style=for-the-badge&logo=github&logoColor=white)](https://malachiwisdom.github.io)
 
-Visit this link to download the application: **https://github.com/Malachiwisdom/AnkaNative**
+Visit this link to download the application: **https://malachiwisdom.github.io**
 
 Keywords: AnkaNative, Switch 2 emulator Android, Switch 2 games Android, native Android gaming, Snapdragon gaming, Adreno gaming, Android game runtime, open source Android emulator, play Switch 2 games on phone, GitHub Android app
